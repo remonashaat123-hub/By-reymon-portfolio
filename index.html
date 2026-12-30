@@ -206,13 +206,14 @@
     }
 
     .thumb-wrapper {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: linear-gradient(135deg, #1b1d24 0%, #121318 100%);
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 12px;
-      cursor: zoom-in;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,6 +226,48 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .thumb-wrapper:hover img {
+      transform: scale(1.02);
+      filter: brightness(0.85);
+    }
+
+    /* زر التشغيل فوق الصورة */
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.22);
+      transition: background 0.25s ease;
+      pointer-events: none;
+    }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.9);
+      color: #051b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .play-btn svg {
+      width: 22px;
+      height: 22px;
+      margin-right: -3px;
+      fill: currentColor;
+    }
+
+    .thumb-wrapper:hover .play-btn {
+      transform: scale(1.1);
     }
 
     .work-meta {
@@ -255,28 +298,62 @@
       padding: 2px 4px 4px;
     }
 
-    /* نافذة تكبير الصور (Lightbox) */
+    /* نافذة عرض الفيديو / الصورة (Lightbox) */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      cursor: zoom-out;
     }
 
     .lightbox.active {
       display: flex;
     }
 
-    .lightbox img {
+    .lightbox-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -42px;
+      left: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .lightbox img,
+    .lightbox video {
       max-width: 100%;
-      max-height: 88vh;
+      max-height: 82vh;
       border-radius: 10px;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .lightbox video {
+      width: 100%;
+      background: #000;
     }
 
     /* الفوتر */
@@ -329,42 +406,52 @@
 
     <main>
       <div class="section-header">
-        <h2 class="section-title">شغلي (صور مصغرة)</h2>
-        <span class="section-sub">اضغط على أي صورة للتكبير &bull; Concept / Spec</span>
+        <h2 class="section-title">شغلي (صور مصغرة &amp; Breakdown)</h2>
+        <span class="section-sub">اضغط على أي كارت للمعاينة أو مشاهدة الفيديو</span>
       </div>
 
       <div class="work-list">
-        <!-- العمل 1 -->
+        <!-- العمل 1 (مع فيديو video1.mp4) -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work1.JPG')">
-            <img src="work1.JPG" alt="أحمد مكي" />
+          <div class="thumb-wrapper" onclick="openMedia('video', 'video1.mp4')">
+            <img src="work1.JPG" alt="المراجعة النهائية للكيمياء العضوية - خالد صقر" />
+            <div class="play-overlay">
+              <div class="play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
           </div>
           <div class="work-meta">
-            <h3 class="work-title">أحمد مكي</h3>
+            <h3 class="work-title">المراجعة النهائية للكيمياء العضوية - خالد صقر</h3>
             <span class="work-num">01</span>
           </div>
-          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+          <p class="work-tag">فيديو شرح التعديل &bull; Concept / Spec</p>
         </article>
 
-        <!-- العمل 2 -->
+        <!-- العمل 2 (مع فيديو video2.mp4) -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work2.JPG')">
-            <img src="work2.JPG" alt="خطة 2027" />
+          <div class="thumb-wrapper" onclick="openMedia('video', 'video2.mp4')">
+            <img src="work2.JPG" alt="المراجعة النهائية بلاغة - محمد صلاح" />
+            <div class="play-overlay">
+              <div class="play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
           </div>
           <div class="work-meta">
-            <h3 class="work-title">خطة 2027</h3>
+            <h3 class="work-title">المراجعة النهائية بلاغة - محمد صلاح</h3>
             <span class="work-num">02</span>
           </div>
-          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+          <p class="work-tag">فيديو شرح التعديل &bull; Concept / Spec</p>
         </article>
 
         <!-- العمل 3 -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work3.JPG')">
-            <img src="work3.JPG" alt="جربت الكاليستنكس لأول مرة" />
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work3.JPG')">
+            <img src="work3.JPG" alt="أحمد مكي" />
           </div>
           <div class="work-meta">
-            <h3 class="work-title">جربت الكاليستنكس لأول مرة</h3>
+            <h3 class="work-title">أحمد مكي</h3>
             <span class="work-num">03</span>
           </div>
           <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
@@ -372,11 +459,11 @@
 
         <!-- العمل 4 -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work4.JPG')">
-            <img src="work4.JPG" alt="إزاي تنجح في العشرينيات" />
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work4.JPG')">
+            <img src="work4.JPG" alt="سن العشرينات" />
           </div>
           <div class="work-meta">
-            <h3 class="work-title">إزاي تنجح في العشرينات</h3>
+            <h3 class="work-title">سن العشرينات</h3>
             <span class="work-num">04</span>
           </div>
           <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
@@ -384,11 +471,11 @@
 
         <!-- العمل 5 -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work5.JPG')">
-            <img src="work5.JPG" alt="صورة مصغرة 05" />
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work5.JPG')">
+            <img src="work5.JPG" alt="جربت الكالستنيكس لأول مرة" />
           </div>
           <div class="work-meta">
-            <h3 class="work-title">عنوان التصميم 05</h3>
+            <h3 class="work-title">جربت الكالستنيكس لأول مرة</h3>
             <span class="work-num">05</span>
           </div>
           <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
@@ -396,12 +483,60 @@
 
         <!-- العمل 6 -->
         <article class="work-card">
-          <div class="thumb-wrapper" onclick="openLightbox('work6.JPG')">
-            <img src="work6.JPG" alt="صورة مصغرة 06" />
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work6.JPG')">
+            <img src="work6.JPG" alt="خطة 2027" />
           </div>
           <div class="work-meta">
-            <h3 class="work-title">عنوان التصميم 06</h3>
+            <h3 class="work-title">خطة 2027</h3>
             <span class="work-num">06</span>
+          </div>
+          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+        </article>
+
+        <!-- العمل 7 -->
+        <article class="work-card">
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work7.JPG')">
+            <img src="work7.JPG" alt="عنوان التصميم 07" />
+          </div>
+          <div class="work-meta">
+            <h3 class="work-title">عنوان التصميم 07</h3>
+            <span class="work-num">07</span>
+          </div>
+          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+        </article>
+
+        <!-- العمل 8 -->
+        <article class="work-card">
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work8.JPG')">
+            <img src="work8.JPG" alt="عنوان التصميم 08" />
+          </div>
+          <div class="work-meta">
+            <h3 class="work-title">عنوان التصميم 08</h3>
+            <span class="work-num">08</span>
+          </div>
+          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+        </article>
+
+        <!-- العمل 9 -->
+        <article class="work-card">
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work9.JPG')">
+            <img src="work9.JPG" alt="عنوان التصميم 09" />
+          </div>
+          <div class="work-meta">
+            <h3 class="work-title">عنوان التصميم 09</h3>
+            <span class="work-num">09</span>
+          </div>
+          <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
+        </article>
+
+        <!-- العمل 10 -->
+        <article class="work-card">
+          <div class="thumb-wrapper" onclick="openMedia('image', 'work10.JPG')">
+            <img src="work10.JPG" alt="عنوان التصميم 10" />
+          </div>
+          <div class="work-meta">
+            <h3 class="work-title">عنوان التصميم 10</h3>
+            <span class="work-num">10</span>
           </div>
           <p class="work-tag">صورة مصغرة &bull; Concept / Spec</p>
         </article>
@@ -413,21 +548,50 @@
     </footer>
   </div>
 
-  <!-- نافذة التكبير -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Preview" />
+  <!-- نافذة عرض الفيديو أو الصورة -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="close-btn" onclick="forceClose()">إغلاق &times;</button>
+      <img id="lightbox-img" src="" alt="Preview" />
+      <video id="lightbox-video" controls playsinline></video>
+    </div>
   </div>
 
   <script>
-    function openLightbox(src) {
+    function openMedia(type, src) {
       const lb = document.getElementById('lightbox');
       const img = document.getElementById('lightbox-img');
-      img.src = src;
+      const video = document.getElementById('lightbox-video');
+
+      if (type === 'video') {
+        img.style.display = 'none';
+        img.src = '';
+        video.style.display = 'block';
+        video.src = src;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+        video.style.display = 'none';
+        video.src = '';
+        img.style.display = 'block';
+        img.src = src;
+      }
+
       lb.classList.add('active');
     }
 
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-content')) {
+        forceClose();
+      }
+    }
+
+    function forceClose() {
+      const lb = document.getElementById('lightbox');
+      const video = document.getElementById('lightbox-video');
+      video.pause();
+      video.src = '';
+      lb.classList.remove('active');
     }
   </script>
 </body>
